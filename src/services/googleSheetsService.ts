@@ -11,49 +11,74 @@ const SHEET_URLS = {
   agenticAI: 'https://docs.google.com/spreadsheets/d/1zJF1CVJOqgjVLDEj3HiayOV1UDG4wBuFGkKpon8avk0/export?format=csv&gid=2009335807'
 };
 
+const CACHE_TTL_MS = 60_000;
+const sheetCache = new Map<string, { data: unknown[]; expiresAt: number }>();
+const inFlightRequests = new Map<string, Promise<unknown[]>>();
+
 function resolveUrl(rawUrl: string): string {
   // Always fetch directly from Google Sheets (Frontend-Only approach)
   return rawUrl;
 }
 
-// Generic fetch and parse function
+// Generic fetch and parse function with in-flight deduplication and 60s TTL cache
 async function fetchSheetData<T>(url: string, mockFallbackData: T[]): Promise<T[]> {
-  try {
-    const resolvedUrl = resolveUrl(url);
-    const response = await fetch(resolvedUrl);
-    if (!response.ok) {
-      console.warn(`Failed to fetch data: ${response.status}. Using mock data instead.`);
-      return mockFallbackData;
-    }
-    const csvData = await response.text();
-    
-    // Check if we got an HTML page (meaning it's not public or redirecting to login)
-    if (csvData.trim().toLowerCase().startsWith('<!doctype html>')) {
-      console.warn('Received HTML instead of CSV. The Google Sheet might not be public. Using mock data instead.');
-      return mockFallbackData;
-    }
-
-    return new Promise((resolve) => {
-      Papa.parse<T>(csvData, {
-        header: true,
-        skipEmptyLines: true,
-        complete: (results) => {
-          if (results.data.length === 0) {
-            resolve(mockFallbackData);
-          } else {
-            resolve(results.data);
-          }
-        },
-        error: (error: Error) => {
-          console.error('Parse error, using mock data', error);
-          resolve(mockFallbackData);
-        }
-      });
-    });
-  } catch (error) {
-    console.error('Error fetching sheet data, using mock data:', error);
-    return mockFallbackData;
+  const now = Date.now();
+  const cached = sheetCache.get(url);
+  if (cached && cached.expiresAt > now) {
+    return cached.data as T[];
   }
+
+  const pending = inFlightRequests.get(url);
+  if (pending) {
+    return pending as Promise<T[]>;
+  }
+
+  const requestPromise = (async (): Promise<T[]> => {
+    try {
+      const resolvedUrl = resolveUrl(url);
+      const response = await fetch(resolvedUrl, {
+        signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(8000) : undefined,
+      });
+      if (!response.ok) {
+        console.warn(`Failed to fetch data: ${response.status}. Using mock data instead.`);
+        return mockFallbackData;
+      }
+      const csvData = await response.text();
+
+      // Check if we got an HTML page (meaning it's not public or redirecting to login)
+      if (csvData.trim().toLowerCase().startsWith('<!doctype html>')) {
+        console.warn('Received HTML instead of CSV. The Google Sheet might not be public. Using mock data instead.');
+        return mockFallbackData;
+      }
+
+      return await new Promise<T[]>((resolve) => {
+        Papa.parse<T>(csvData, {
+          header: true,
+          skipEmptyLines: true,
+          complete: (results) => {
+            if (results.data.length === 0) {
+              resolve(mockFallbackData);
+            } else {
+              sheetCache.set(url, { data: results.data, expiresAt: Date.now() + CACHE_TTL_MS });
+              resolve(results.data);
+            }
+          },
+          error: (error: Error) => {
+            console.error('Parse error, using mock data', error);
+            resolve(mockFallbackData);
+          }
+        });
+      });
+    } catch (error) {
+      console.error('Error fetching sheet data, using mock data:', error);
+      return mockFallbackData;
+    } finally {
+      inFlightRequests.delete(url);
+    }
+  })();
+
+  inFlightRequests.set(url, requestPromise);
+  return requestPromise;
 }
 
 // Interfaces based on typical sheet columns (will dynamically access if columns differ)

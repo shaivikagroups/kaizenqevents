@@ -161,8 +161,6 @@ export const authService = {
         userId: fbUser.uid,
         fullName: params.displayName,
         email: params.email,
-        password: params.password,
-        confirmPassword: params.confirmPassword,
         phone: params.phone || '',
         year: params.year || '',
         college: params.college || '',

@@ -17,6 +17,23 @@
  */
 
 var CASHFREE_API_VERSION = "2023-08-01";
+
+function escapeHtml(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function sanitizeSheetCell(value) {
+  var str = String(value == null ? "" : value);
+  if (/^[=+\-@\t\r]/.test(str)) {
+    return "'" + str;
+  }
+  return str;
+}
   function getCashfreeConfig() {
     var props = PropertiesService.getScriptProperties();
     var appId = props.getProperty('AppID') || props.getProperty('CASHFREE_APP_ID');
@@ -186,20 +203,20 @@ function handleVerifyPayment(data) {
 
   regSheet.appendRow([
     new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-    data.eventTitle || "",
-    data.eventId || "",
-    data.fullName || "",
-    data.email || "",
-    data.phone || "",
-    data.year || "",
-    data.college || "",
-    data.branch || "",
+    sanitizeSheetCell(data.eventTitle || ""),
+    sanitizeSheetCell(data.eventId || ""),
+    sanitizeSheetCell(data.fullName || ""),
+    sanitizeSheetCell(data.email || ""),
+    sanitizeSheetCell(data.phone || ""),
+    sanitizeSheetCell(data.year || ""),
+    sanitizeSheetCell(data.college || ""),
+    sanitizeSheetCell(data.branch || ""),
     "PAID",
-    paymentId,
-    orderId,
+    sanitizeSheetCell(paymentId),
+    sanitizeSheetCell(orderId),
     paidAmount,
     "CASHFREE_VERIFIED",
-    data.couponCode || ""
+    sanitizeSheetCell(data.couponCode || "")
   ]);
 
   // Send the confirmation email
@@ -228,17 +245,17 @@ function handleRegistration(data) {
 
   sheet.appendRow([
     new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-    data.eventTitle || "",
-    data.eventId || "",
-    data.fullName || "",
-    data.email || "",
-    data.phone || "",
-    data.year || "",
-    data.college || "",
-    data.branch || "",
+    sanitizeSheetCell(data.eventTitle || ""),
+    sanitizeSheetCell(data.eventId || ""),
+    sanitizeSheetCell(data.fullName || ""),
+    sanitizeSheetCell(data.email || ""),
+    sanitizeSheetCell(data.phone || ""),
+    sanitizeSheetCell(data.year || ""),
+    sanitizeSheetCell(data.college || ""),
+    sanitizeSheetCell(data.branch || ""),
     status,
     "", "", "", "",
-    data.couponCode || ""
+    sanitizeSheetCell(data.couponCode || "")
   ]);
 
   // Send the confirmation email
@@ -255,9 +272,12 @@ function doGet(e) {
 
 function sendRegistrationEmail(data, paymentId, orderId, amount) {
   try {
-    var eventTitle = data.eventTitle || "Kaizen Q Workshop";
-    var fullName = data.fullName || "Learner";
-    var subject = "✅ Registration Confirmed - " + eventTitle;
+    var eventTitle = escapeHtml(data.eventTitle || "Kaizen Q Workshop");
+    var fullName = escapeHtml(data.fullName || "Learner");
+    var safeOrderId = escapeHtml(orderId || "");
+    var safePaymentId = escapeHtml(paymentId || "");
+    var safeCoupon = escapeHtml(data.couponCode ? data.couponCode.trim().toUpperCase() : "FREE");
+    var subject = "✅ Registration Confirmed - " + (data.eventTitle || "Kaizen Q Workshop");
 
     var whatsappLink = "https://chat.whatsapp.com/ExRCwpN5nB0ExDkvctSzYB?s=cl&p=a&mlu=4&ilr=4";
     var whatsappQR = "https://res.cloudinary.com/dwv8kc9vb/image/upload/v1790786082/GAKQEPC_QR_ywjoiq.jpg";
@@ -277,11 +297,11 @@ function sendRegistrationEmail(data, paymentId, orderId, amount) {
           </tr>
           <tr>
             <td class="detail-label" style="padding: 12px 16px; border-bottom: 1px solid #F1F3F4; color: #5F6368; font-size: 14px; font-weight: 600; width: 38%; vertical-align: top;">Order ID</td>
-            <td class="detail-value" style="padding: 12px 16px; border-bottom: 1px solid #F1F3F4; color: #1A1A2E; font-size: 14px; font-family: 'Courier New', monospace; word-break: break-all;">` + orderId + `</td>
+            <td class="detail-value" style="padding: 12px 16px; border-bottom: 1px solid #F1F3F4; color: #1A1A2E; font-size: 14px; font-family: 'Courier New', monospace; word-break: break-all;">` + safeOrderId + `</td>
           </tr>
           <tr>
             <td class="detail-label" style="padding: 12px 16px; border-bottom: 1px solid #F1F3F4; color: #5F6368; font-size: 14px; font-weight: 600; width: 38%; vertical-align: top;">Payment ID</td>
-            <td class="detail-value" style="padding: 12px 16px; border-bottom: 1px solid #F1F3F4; color: #1A1A2E; font-size: 14px; font-family: 'Courier New', monospace; word-break: break-all;">` + paymentId + `</td>
+            <td class="detail-value" style="padding: 12px 16px; border-bottom: 1px solid #F1F3F4; color: #1A1A2E; font-size: 14px; font-family: 'Courier New', monospace; word-break: break-all;">` + safePaymentId + `</td>
           </tr>
           <tr>
             <td class="detail-label" style="padding: 12px 16px; color: #5F6368; font-size: 14px; font-weight: 600; width: 38%; vertical-align: top;">Amount Paid</td>
@@ -294,7 +314,7 @@ function sendRegistrationEmail(data, paymentId, orderId, amount) {
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; margin-bottom: 24px; background-color: #E8F0FE; border-left: 4px solid #1A73E8; border-radius: 6px;">
           <tr>
             <td style="padding: 14px 16px; color: #174EA6; font-size: 14px; font-weight: 600; line-height: 1.5;">
-              Status: 100% Scholarship / Coupon Applied (` + (data.couponCode ? data.couponCode.trim().toUpperCase() : "FREE") + `)
+              Status: 100% Scholarship / Coupon Applied (` + safeCoupon + `)
             </td>
           </tr>
         </table>
