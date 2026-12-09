@@ -107,6 +107,19 @@ export const registrationService = {
         }
       });
       
+      // Merge with locally cached registrations so newly paid enrollments appear immediately
+      try {
+        const cachedRaw = localStorage.getItem(`kqe_user_regs_${emailLower}`);
+        if (cachedRaw) {
+          const cachedRegs: RegistrationPayload[] = JSON.parse(cachedRaw);
+          cachedRegs.forEach((reg) => {
+            if (reg?.eventId && !uniqueRegsMap.has(reg.eventId)) {
+              uniqueRegsMap.set(reg.eventId, reg);
+            }
+          });
+        }
+      } catch {}
+
       const deduplicatedRegs = Array.from(uniqueRegsMap.values());
 
       if (deduplicatedRegs.length > 0) {

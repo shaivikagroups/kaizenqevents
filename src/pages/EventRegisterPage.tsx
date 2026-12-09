@@ -61,6 +61,29 @@ const EventRegisterPage: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
+  // Check on load if the logged-in user is already enrolled in this event
+  useEffect(() => {
+    const emailToCheck = user?.email?.trim().toLowerCase();
+    if (!event?.id || !emailToCheck) return;
+
+    let cancelled = false;
+    registrationService.getUserRegistrations(emailToCheck)
+      .then((regs) => {
+        if (cancelled) return;
+        const duplicate = regs.find((reg) => reg.eventId === event.id);
+        if (duplicate) {
+          setExistingRegistration(duplicate);
+        }
+      })
+      .catch(() => {
+        // Ignore background lookup failure
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [event?.id, user?.email]);
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     setLoading(true);
@@ -216,6 +239,12 @@ const EventRegisterPage: React.FC = () => {
         }
 
         const randomTicket = 'KQE-' + Math.floor(100000 + Math.random() * 900000);
+        setExistingRegistration({
+          ...payload,
+          email: payload.email.toLowerCase(),
+          ticketId: randomTicket,
+          timestamp: new Date().toISOString(),
+        });
         setTicketId(randomTicket);
         setSubmitting(false);
         setSubmitted(true);
@@ -225,6 +254,12 @@ const EventRegisterPage: React.FC = () => {
         await registrationService.submitRegistration(payload);
 
         const randomTicket = 'KQE-' + Math.floor(100000 + Math.random() * 900000);
+        setExistingRegistration({
+          ...payload,
+          email: payload.email.toLowerCase(),
+          ticketId: randomTicket,
+          timestamp: new Date().toISOString(),
+        });
         setTicketId(randomTicket);
         setSubmitting(false);
         setSubmitted(true);
