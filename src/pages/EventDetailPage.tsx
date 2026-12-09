@@ -6,7 +6,6 @@ import {
   BookOpen, Gift, User2, Building2, HelpCircle
 } from 'lucide-react';
 import { eventService } from '../services';
-import { registrationService } from '../services/registration';
 import type { Event, ScheduleItem as ScheduleItemType, Discussion } from '../types';
 import {
   Button, Badge, StatusBadge, Avatar, Divider, Skeleton, EmptyState
@@ -151,13 +150,10 @@ const EventDetailPage: React.FC = () => {
     eventService.getById(eventId || '').then((evt) => {
       if (!evt) {
         setNotFound(true);
-        setLoading(false);
       } else {
         setEvent(evt);
-        registrationService.getRegistrationsForEvent(evt.id).then(() => {
-          setLoading(false);
-        });
       }
+      setLoading(false);
     });
     window.scrollTo({ top: 0 });
   }, [eventId]);

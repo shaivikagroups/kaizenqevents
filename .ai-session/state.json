@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-09T12:10:00+05:30",
+  "last_updated": "2026-12-09T12:16:00+05:30",
   "completed": [
     "Removed Try Sample suggestion section and handleQuickSearch helper from CertificateVerificationPage.tsx",
     "Removed .github/workflows/ci.yml to eliminate failing GitHub Actions runs and billing alert emails completely free of cost",
@@ -14,7 +14,8 @@
     "Temporarily set AGENTIC_AI price to 1 INR in src/data/events.ts and google_apps_script.js for testing",
     "Enforced HTTPS order_meta.return_url fallback in EventRegisterPage.tsx and google_apps_script.js so Cashfree production orders succeed from http://localhost",
     "Updated /__/* Firebase Auth proxy rewrites in vercel.json and netlify.toml from shaivika-lms-ai to kaizen-q-events",
-    "Added automatic existing-enrollment check on EventRegisterPage load and merged localStorage registrations in registrationService.getUserRegistrations so Already Enrolled displays after payment"
+    "Added automatic existing-enrollment check on EventRegisterPage load and merged localStorage registrations in registrationService.getUserRegistrations so Already Enrolled displays after payment",
+    "Removed unused blocking Firestore getRegistrationsForEvent call in EventDetailPage.tsx so View Details loads instantly"
   ],
   "in_progress": [],
   "pending": [],
