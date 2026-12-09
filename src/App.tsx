@@ -106,7 +106,7 @@ const App: React.FC = () => {
                   path="agentic-ai" 
                   element={
                     <AdminBootcampPage 
-                      title="Generative AI + Agentic AI Engineering" 
+                      title="Agentic AI Workshop" 
                       fetchData={GoogleSheetsService.getAgenticAIRegistrations}
                       fileName="agentic_ai_registrations.csv"
                     />

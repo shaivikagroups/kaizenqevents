@@ -373,7 +373,7 @@ Discover how to fine-tune open-weights models (Llama 3, Mistral), implement adva
   },
   {
     id: 'AGENTIC_AI',
-    title: 'Generative AI + Agentic AI Engineering',
+    title: 'Agentic AI Workshop',
     shortDescription: '7 Days intensive bootcamp on Python Foundations, Generative AI, LLMs, AI Agents, and Real-World Projects.',
     description: `Generative AI and Agentic AI are revolutionizing the tech industry. This 7-day comprehensive online workshop will guide you through Python Foundations to building real-world AI Agents.
 
