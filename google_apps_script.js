@@ -223,7 +223,7 @@ function handleRegistration(data) {
   }
 
   var status = "REGISTERED (FREE)";
-  if (data.couponCode && data.couponCode.trim().toUpperCase() === "KQEAG2k26") {
+  if (data.couponCode && data.couponCode.trim().toUpperCase() === "KQEAG2K27") {
     status = "REGISTERED (100% OFF VIA COUPON)";
   }
 

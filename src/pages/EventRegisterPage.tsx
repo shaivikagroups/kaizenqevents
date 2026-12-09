@@ -175,7 +175,7 @@ const EventRegisterPage: React.FC = () => {
     try {
       if (event.isPaid) {
         // Check if a 100% OFF coupon is verified
-        if (couponVerified && couponCode.trim().toUpperCase() === 'KQEAG2K26') {
+        if (couponVerified && couponCode.trim().toUpperCase() === 'KQEAG2K27') {
           await registrationService.submitRegistration(payload);
           const randomTicket = 'KQE-' + Math.floor(100000 + Math.random() * 900000);
           setTicketId(randomTicket);
@@ -276,7 +276,7 @@ const EventRegisterPage: React.FC = () => {
       setCouponError('Please enter a coupon code.');
       return;
     }
-    if (couponCode.trim().toUpperCase() === 'KQEAG2K26') {
+    if (couponCode.trim().toUpperCase() === 'KQEAG2K27') {
       setCouponVerified(true);
     } else {
       setCouponVerified(false);
