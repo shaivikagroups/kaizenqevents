@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-09T12:42:00+05:30",
+  "last_updated": "2026-12-09T12:52:00+05:30",
   "completed": [
     "Removed Try Sample suggestion section and handleQuickSearch helper from CertificateVerificationPage.tsx",
     "Removed .github/workflows/ci.yml to eliminate failing GitHub Actions runs and billing alert emails completely free of cost",
@@ -17,7 +17,8 @@
     "Added automatic existing-enrollment check on EventRegisterPage load and merged localStorage registrations in registrationService.getUserRegistrations so Already Enrolled displays after payment",
     "Removed unused blocking Firestore getRegistrationsForEvent call in EventDetailPage.tsx so View Details loads instantly",
     "Renamed Generative AI + Agentic AI Engineering to Agentic AI Workshop across src/App.tsx, src/data/events.ts, and src/services/registration.ts",
-    "Updated coupon code from KQEAG2K26 to KQEAG2K27 in EventRegisterPage.tsx and google_apps_script.js"
+    "Updated coupon code from KQEAG2K26 to KQEAG2K27 in EventRegisterPage.tsx and google_apps_script.js",
+    "Restored AGENTIC_AI price from 1 INR to 299 INR in google_apps_script.js and src/data/events.ts, and upgraded sendRegistrationEmail to a responsive all-device HTML template"
   ],
   "in_progress": [],
   "pending": [],
