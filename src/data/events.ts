@@ -447,28 +447,50 @@ Join us to learn how to create autonomous agents that can plan, execute tools, a
     id: 'AGENTIC_AI_WEBINAR',
     title: 'Agentic AI Webinar',
     shortDescription: 'Explore how AI agents think, plan, make decisions, and take action to solve real-world problems. Live online webinar with participation certificate.',
-    description: `🚀 EXPLORE. LEARN. BUILD.
+    description: `🚀 *EXPLORE. LEARN. BUILD.*
 
-Ready to discover the power of Agentic AI? 🤖
+*Discover the Future of Artificial Intelligence with Agentic AI!*
 
-Join our exclusive AGENTIC AI WEBINAR and explore how AI agents think, plan, make decisions, and take action to solve real-world problems.
+Are you ready to understand how the next generation of Artificial Intelligence works?
 
-✨ What You'll Learn:
-🧠 Understanding Agentic AI
-⚙️ Tool Calling – Giving Agents Real Tools
-📚 Memory & Planning – Making Agents Reason and Plan
-💡 Live Demo & Interactive Q&A
+Join our exclusive *Agentic AI Webinar* to explore how intelligent AI agents can understand instructions, make decisions, plan tasks, use external tools, and perform actions autonomously to solve real-world problems.
 
-📅 Date: Tuesday, 22 December 2026
-⏰ Time: 6:00 PM – 8:00 PM IST
-💻 Mode: Live Online (Google Meet / Zoom)
+✨ *What You Will Learn*
 
-🎁 Benefits:
-• Participation Certificate
+🧠 *Introduction to Agentic AI* – Understand what AI agents are and how they work.
 
-🎯 Whether you're a student, beginner, developer, or AI enthusiast, this webinar will help you take your first step towards building intelligent AI agents.
+⚙️ *Tool Calling & Integration* – Learn how AI agents interact with external tools and applications.
 
-🔥 Real Agents. Real Skills. Real You.`,
+💡 *Memory & Planning* – Explore how agents remember information, plan tasks, and make decisions.
+
+🤖 *Building Intelligent Agents* – Understand the fundamentals of creating practical AI agents.
+
+💻 *Live Demonstration* – Experience real-world Agentic AI applications through a live demo.
+
+🙋 *Interactive Q&A* – Get your questions answered directly by the speaker.
+
+*📅 Webinar Details*
+
+- *Date:* Tuesday, 22 December 2026
+- *Time:* 6:00 PM – 8:00 PM IST
+- *Mode:* Live Online (Google Meet / Zoom)
+
+*🎁 What You Will Get*
+
+- Participation Certificate
+- Practical Knowledge of Agentic AI
+- Understanding of Real-World AI Applications
+- Insights into Emerging AI Technologies
+
+*🎯 Who Should Attend?*
+
+This webinar is designed for B.Tech students, beginners, developers, aspiring AI engineers, and technology enthusiasts who want to understand the future of AI and explore opportunities in Agentic AI.
+
+*No advanced AI experience is required. Just bring your curiosity and willingness to learn!*
+
+🔥 *Real Agents. Real Skills. Real-World Impact.*
+
+Take your first step towards understanding and building the next generation of intelligent AI systems!`,
     category: 'Tech Talk',
     status: 'Open',
     date: '2026-12-22',
@@ -509,15 +531,18 @@ Join our exclusive AGENTIC AI WEBINAR and explore how AI agents think, plan, mak
     },
     discussions: [],
     whatYoullLearn: [
-      'Understanding Agentic AI',
-      'Tool Calling – Giving Agents Real Tools',
-      'Memory & Planning – Making Agents Reason and Plan',
-      'Live Demo & Interactive Q&A',
+      'Introduction to Agentic AI – Understand what AI agents are and how they work',
+      'Tool Calling & Integration – Learn how AI agents interact with external tools and applications',
+      'Memory & Planning – Explore how agents remember information, plan tasks, and make decisions',
+      'Building Intelligent Agents – Understand the fundamentals of creating practical AI agents',
+      'Live Demonstration – Experience real-world Agentic AI applications through a live demo',
+      'Interactive Q&A – Get your questions answered directly by the speaker',
     ],
     whatsIncluded: [
-      '2-Hour Live Online Interactive Webinar (6:00 PM – 8:00 PM IST)',
       'Participation Certificate',
-      'Live Demo & Interactive Q&A',
+      'Practical Knowledge of Agentic AI',
+      'Understanding of Real-World AI Applications',
+      'Insights into Emerging AI Technologies',
     ],
     tags: ['Tech Talk', 'Agentic AI', '1 Day Webinar', 'Free', 'Online', 'Evening 6:00-8:00 PM'],
     whatsappGroupUrl: 'https://chat.whatsapp.com/IC2RHavyb6l4bSYCaXda42?s=cl&p=a&iam=2',

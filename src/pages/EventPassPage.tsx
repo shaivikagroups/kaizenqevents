@@ -279,7 +279,7 @@ export const EventPassPage: React.FC = () => {
                 pdf.setDrawColor(187, 247, 208);
                 pdf.setTextColor(21, 128, 61);
                 pdf.roundedRect(W / 2 + 6, y - 3.5, 30, 6, 1.5, 1.5, 'FD');
-                pdf.text('5 DAYS BOOTCAMP', W / 2 + 21, y + 0.5, { align: 'center' });
+                pdf.text(event?.category === 'Tech Talk' ? '1 DAY WEBINAR' : '5 DAYS BOOTCAMP', W / 2 + 21, y + 0.5, { align: 'center' });
                 y += 12;
 
                 // Event Title
@@ -437,7 +437,7 @@ export const EventPassPage: React.FC = () => {
                 {event?.category || 'Tech Event'}
               </span>
               <span className="px-3 py-1 bg-green-50 text-green-700 text-xs font-bold uppercase tracking-wider rounded-full border border-green-100">
-                5 Days Bootcamp
+                {event?.category === 'Tech Talk' ? '1 Day Webinar' : '5 Days Bootcamp'}
               </span>
             </div>
             

@@ -32,6 +32,22 @@ const PinterestIcon = () => (
 );
 
 // ============================================================
+// Render description with *bold* markdown and bullet lists
+// ============================================================
+const renderBoldInline = (text: string): React.ReactNode[] => {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={idx} className="font-bold text-[#1A1A2E]">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('*') && part.endsWith('*')) {
+      return <strong key={idx} className="font-bold text-[#1A1A2E]">{part.slice(1, -1)}</strong>;
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+};
+
+// ============================================================
 // Section wrapper
 // ============================================================
 const DetailSection: React.FC<{ id: string; title: string; icon?: React.ReactNode; children: React.ReactNode; className?: string }> = ({
@@ -301,6 +317,10 @@ const EventDetailPage: React.FC = () => {
                   <span className="text-xs font-bold bg-[#FFF8E1] text-[#B78103] px-2.5 py-1 rounded-lg border border-[#FFE082]">
                     3 Days Bootcamp
                   </span>
+                ) : event.category === 'Tech Talk' ? (
+                  <span className="text-xs font-bold bg-[#FFF8E1] text-[#B78103] px-2.5 py-1 rounded-lg border border-[#FFE082]">
+                    1 Day Webinar
+                  </span>
                 ) : (
                   <span className="text-xs font-bold bg-[#E8F5E9] text-[#2E7D32] px-2.5 py-1 rounded-lg border border-[#C8E6C9]">
                     5 Days Bootcamp
@@ -364,9 +384,29 @@ const EventDetailPage: React.FC = () => {
             {/* About */}
             <DetailSection id="about" title="About this event" icon={<BookOpen size={20} />}>
               <div className="prose prose-sm max-w-none text-[#5F6368] leading-relaxed space-y-3">
-                {event.description.split('\n\n').map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
+                {event.description.split('\n\n').map((block, i) => {
+                  const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+                  const isBulletList = lines.length > 0 && lines.every((l) => l.startsWith('- '));
+                  if (isBulletList) {
+                    return (
+                      <ul key={i} className="list-disc pl-5 space-y-1.5">
+                        {lines.map((line, j) => (
+                          <li key={j}>{renderBoldInline(line.slice(2))}</li>
+                        ))}
+                      </ul>
+                    );
+                  }
+                  return (
+                    <p key={i}>
+                      {lines.map((line, j) => (
+                        <React.Fragment key={j}>
+                          {j > 0 && <br />}
+                          {renderBoldInline(line)}
+                        </React.Fragment>
+                      ))}
+                    </p>
+                  );
+                })}
               </div>
             </DetailSection>
 

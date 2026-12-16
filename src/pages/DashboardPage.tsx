@@ -180,6 +180,10 @@ const DashboardPage: React.FC = () => {
                           <span className="text-[10px] font-bold bg-[#FFF8E1] text-[#B78103] px-2 py-0.5 rounded-md border border-[#FFE082]">
                             3 Days Bootcamp
                           </span>
+                        ) : event?.category === 'Tech Talk' ? (
+                          <span className="text-[10px] font-bold bg-[#FFF8E1] text-[#B78103] px-2 py-0.5 rounded-md border border-[#FFE082]">
+                            1 Day Webinar
+                          </span>
                         ) : (
                           <span className="text-[10px] font-bold bg-[#E8F5E9] text-[#2E7D32] px-2 py-0.5 rounded-md border border-[#C8E6C9]">
                             5 Days Bootcamp
