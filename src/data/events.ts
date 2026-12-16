@@ -460,7 +460,7 @@ Join our exclusive AGENTIC AI WEBINAR and explore how AI agents think, plan, mak
 💡 Live Demo & Interactive Q&A
 
 📅 Date: Tuesday, 22 December 2026
-⏰ Time: 5:30 PM – 8:30 PM IST
+⏰ Time: 6:00 PM – 8:00 PM IST
 💻 Mode: Live Online (Google Meet / Zoom)
 
 🎁 Benefits:
@@ -473,8 +473,8 @@ Join our exclusive AGENTIC AI WEBINAR and explore how AI agents think, plan, mak
     status: 'Open',
     date: '2026-12-22',
     endDate: '2026-12-22',
-    time: '05:30 PM',
-    endTime: '08:30 PM',
+    time: '06:00 PM',
+    endTime: '08:00 PM',
     city: 'Online Mode',
     state: 'Google Meet / Zoom',
     imageUrl: '/events/agentic-ai-webinar.jpg',
@@ -492,10 +492,10 @@ Join our exclusive AGENTIC AI WEBINAR and explore how AI agents think, plan, mak
       },
     ],
     schedule: [
-      { time: '05:30 PM – 06:15 PM', title: 'Understanding Agentic AI', description: 'How AI agents think, reason, and act autonomously.', type: 'session' },
-      { time: '06:15 PM – 07:00 PM', title: 'Tool Calling – Giving Agents Real Tools', description: 'Connecting LLMs to APIs, search, and external tools.', type: 'session' },
-      { time: '07:00 PM – 07:45 PM', title: 'Memory & Planning – Making Agents Reason and Plan', description: 'Short-term/long-term memory and multi-step planning.', type: 'session' },
-      { time: '07:45 PM – 08:30 PM', title: 'Live Demo & Interactive Q&A', description: 'End-to-end live agent demo and Q&A with attendees.', type: 'session' },
+      { time: '06:00 PM – 06:30 PM', title: 'Understanding Agentic AI', description: 'How AI agents think, reason, and act autonomously.', type: 'session' },
+      { time: '06:30 PM – 07:00 PM', title: 'Tool Calling – Giving Agents Real Tools', description: 'Connecting LLMs to APIs, search, and external tools.', type: 'session' },
+      { time: '07:00 PM – 07:30 PM', title: 'Memory & Planning – Making Agents Reason and Plan', description: 'Short-term/long-term memory and multi-step planning.', type: 'session' },
+      { time: '07:30 PM – 08:00 PM', title: 'Live Demo & Interactive Q&A', description: 'End-to-end live agent demo and Q&A with attendees.', type: 'session' },
     ],
     partners: [
       { id: 'prt-001', name: 'Kaizen Q', type: 'Skill Trainer', logoUrl: 'https://res.cloudinary.com/dwv8kc9vb/image/upload/v1788803368/Kaizen_Q_Logo_with_Background_qy0d1n.png' },
@@ -515,11 +515,11 @@ Join our exclusive AGENTIC AI WEBINAR and explore how AI agents think, plan, mak
       'Live Demo & Interactive Q&A',
     ],
     whatsIncluded: [
-      '3-Hour Live Online Interactive Webinar (5:30 PM – 8:30 PM IST)',
+      '2-Hour Live Online Interactive Webinar (6:00 PM – 8:00 PM IST)',
       'Participation Certificate',
       'Live Demo & Interactive Q&A',
     ],
-    tags: ['Tech Talk', 'Agentic AI', 'Webinar', 'Free', 'Online', 'Evening 5:30-8:30 PM'],
+    tags: ['Tech Talk', 'Agentic AI', 'Webinar', 'Free', 'Online', 'Evening 6:00-8:00 PM'],
     maxAttendees: 500,
     currentAttendees: 0,
     isPaid: false,

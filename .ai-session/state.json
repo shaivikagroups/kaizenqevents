@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-16T21:26:00+05:30",
+  "last_updated": "2026-12-16T21:29:00+05:30",
   "completed": [
     "Removed Try Sample suggestion section and handleQuickSearch helper from CertificateVerificationPage.tsx",
     "Removed .github/workflows/ci.yml to eliminate failing GitHub Actions runs and billing alert emails completely free of cost",
@@ -20,8 +20,7 @@
     "Updated coupon code from KQEAG2K26 to KQEAG2K27 in EventRegisterPage.tsx and google_apps_script.js",
     "Restored AGENTIC_AI price from 1 INR to 299 INR in google_apps_script.js and src/data/events.ts, and upgraded sendRegistrationEmail to a responsive all-device HTML template",
     "Added 10k-scale caching & chunking (vite.config.ts manualChunks, immutable CDN headers, 60s TTL + request deduplication in googleSheetsService.ts), upgraded SEO (sitemap.xml, robots.txt, canonical/OG meta), hardened security (removed plaintext password logging in auth.ts, added escapeHtml & sanitizeSheetCell in google_apps_script.js, added security headers in vercel.json & netlify.toml), and created white-box, black-box, and security test suites",
-    "Added free Agentic AI Webinar (AGENTIC_AI_WEBINAR) under Tech Talk category for 22 Dec 2026 (5:30 PM - 8:30 PM IST) with Participation Certificate",
-    "Updated AGENTIC_AI_WEBINAR imageUrl and bannerUrl to /events/agentic-ai-webinar.jpg"
+    "Added free Agentic AI Webinar (AGENTIC_AI_WEBINAR) under Tech Talk category for 22 Dec 2026 (Evening 06:00 PM - 08:00 PM IST) with /events/agentic-ai-webinar.jpg and Participation Certificate"
   ],
   "in_progress": [],
   "pending": [],
