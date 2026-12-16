@@ -443,4 +443,90 @@ Join us to learn how to create autonomous agents that can plan, execute tools, a
       { question: 'Are the sessions recorded?', answer: 'Yes, all live sessions are recorded and available for lifetime access.' },
     ],
   },
+  {
+    id: 'AGENTIC_AI_WEBINAR',
+    title: 'Agentic AI Webinar',
+    shortDescription: 'Explore how AI agents think, plan, make decisions, and take action to solve real-world problems. Live online webinar with participation certificate.',
+    description: `🚀 EXPLORE. LEARN. BUILD.
+
+Ready to discover the power of Agentic AI? 🤖
+
+Join our exclusive AGENTIC AI WEBINAR and explore how AI agents think, plan, make decisions, and take action to solve real-world problems.
+
+✨ What You'll Learn:
+🧠 Understanding Agentic AI
+⚙️ Tool Calling – Giving Agents Real Tools
+📚 Memory & Planning – Making Agents Reason and Plan
+💡 Live Demo & Interactive Q&A
+
+📅 Date: Tuesday, 22 December 2026
+⏰ Time: 5:30 PM – 8:30 PM IST
+💻 Mode: Live Online (Google Meet / Zoom)
+
+🎁 Benefits:
+• Participation Certificate
+
+🎯 Whether you're a student, beginner, developer, or AI enthusiast, this webinar will help you take your first step towards building intelligent AI agents.
+
+🔥 Real Agents. Real Skills. Real You.`,
+    category: 'Tech Talk',
+    status: 'Open',
+    date: '2026-12-22',
+    endDate: '2026-12-22',
+    time: '05:30 PM',
+    endTime: '08:30 PM',
+    city: 'Online Mode',
+    state: 'Google Meet / Zoom',
+    imageUrl: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=80',
+    bannerUrl: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&q=85',
+    organizers: [organizers[1], organizers[0]],
+    speakers: [
+      {
+        id: 'spk-004',
+        name: 'Sharabu Manoj Kumar',
+        designation: 'Generative AI & LLM Systems Specialist',
+        company: 'Kaizen Q Events',
+        bio: 'Sharabu Manoj Kumar leads generative AI initiatives and specializes in large language model fine-tuning, advanced multimodal architectures, and production AI deployments.',
+        imageUrl: '/speakers/manoj.jpg',
+        linkedin: 'https://www.linkedin.com/in/sharabu-manoj-kumar',
+      },
+    ],
+    schedule: [
+      { time: '05:30 PM – 06:15 PM', title: 'Understanding Agentic AI', description: 'How AI agents think, reason, and act autonomously.', type: 'session' },
+      { time: '06:15 PM – 07:00 PM', title: 'Tool Calling – Giving Agents Real Tools', description: 'Connecting LLMs to APIs, search, and external tools.', type: 'session' },
+      { time: '07:00 PM – 07:45 PM', title: 'Memory & Planning – Making Agents Reason and Plan', description: 'Short-term/long-term memory and multi-step planning.', type: 'session' },
+      { time: '07:45 PM – 08:30 PM', title: 'Live Demo & Interactive Q&A', description: 'End-to-end live agent demo and Q&A with attendees.', type: 'session' },
+    ],
+    partners: [
+      { id: 'prt-001', name: 'Kaizen Q', type: 'Skill Trainer', logoUrl: 'https://res.cloudinary.com/dwv8kc9vb/image/upload/v1788803368/Kaizen_Q_Logo_with_Background_qy0d1n.png' },
+    ],
+    venue: {
+      name: 'Online Live Interactive Webinar (Google Meet / Zoom)',
+      address: 'Live Stream link shared upon registration & in WhatsApp group',
+      city: 'Online Mode',
+      state: 'Live Virtual Webinar',
+      pincode: 'Online',
+    },
+    discussions: [],
+    whatYoullLearn: [
+      'Understanding Agentic AI',
+      'Tool Calling – Giving Agents Real Tools',
+      'Memory & Planning – Making Agents Reason and Plan',
+      'Live Demo & Interactive Q&A',
+    ],
+    whatsIncluded: [
+      '3-Hour Live Online Interactive Webinar (5:30 PM – 8:30 PM IST)',
+      'Participation Certificate',
+      'Live Demo & Interactive Q&A',
+    ],
+    tags: ['Tech Talk', 'Agentic AI', 'Webinar', 'Free', 'Online', 'Evening 5:30-8:30 PM'],
+    maxAttendees: 500,
+    currentAttendees: 0,
+    isPaid: false,
+    faqs: [
+      { question: 'Is this webinar completely free?', answer: 'Yes, the Agentic AI Webinar is 100% free to attend.' },
+      { question: 'Will I receive a certificate?', answer: 'Yes, all attendees receive a Participation Certificate.' },
+      { question: 'Who can join this webinar?', answer: 'Students, beginners, developers, and AI enthusiasts are all welcome.' },
+    ],
+  },
 ];

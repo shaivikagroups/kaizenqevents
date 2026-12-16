@@ -16,6 +16,8 @@ export const EVENT_WEBHOOKS: Record<string, string> = {
   'GENERATIVE AI': 'https://script.google.com/macros/s/AKfycbyfQkaJ7i5Flo_W3LajRbSNH2ay53vRjAT5zKbra9uIvXtfhbrMLhU_x9Xwa2myfy43/exec',
   // Agentic AI BootCamp
   'AGENTIC_AI': 'https://script.google.com/macros/s/AKfycbyfQkaJ7i5Flo_W3LajRbSNH2ay53vRjAT5zKbra9uIvXtfhbrMLhU_x9Xwa2myfy43/exec',
+  // Agentic AI Webinar (Tech Talk)
+  'AGENTIC_AI_WEBINAR': 'https://script.google.com/macros/s/AKfycbyfQkaJ7i5Flo_W3LajRbSNH2ay53vRjAT5zKbra9uIvXtfhbrMLhU_x9Xwa2myfy43/exec',
 };
 
 export const getWebhookForTitle = (title: string): string | undefined => {
