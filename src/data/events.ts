@@ -477,8 +477,8 @@ Join our exclusive AGENTIC AI WEBINAR and explore how AI agents think, plan, mak
     endTime: '08:30 PM',
     city: 'Online Mode',
     state: 'Google Meet / Zoom',
-    imageUrl: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=80',
-    bannerUrl: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&q=85',
+    imageUrl: '/events/agentic-ai-webinar.jpg',
+    bannerUrl: '/events/agentic-ai-webinar.jpg',
     organizers: [organizers[1], organizers[0]],
     speakers: [
       {
