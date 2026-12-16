@@ -426,6 +426,8 @@ const CTASection: React.FC = () => {
 // ============================================================
 // HOME PAGE
 // ============================================================
+const PAST_EVENT_IDS = ['GITHUB', 'PYTHON', 'JAVA', 'GENERATIVE AI'];
+
 const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const [communities, setCommunities] = useState<Community[]>([]);
@@ -434,8 +436,6 @@ const HomePage: React.FC = () => {
   const [category, setCategory] = useState<EventCategory>('All');
   const [upcomingEvents, setUpcomingEvents] = useState<Event[]>([]);
   const [pastEvents, setPastEvents] = useState<Event[]>([]);
-
-  const PAST_EVENT_IDS = ['GITHUB', 'PYTHON', 'JAVA', 'GENERATIVE AI'];
 
   useEffect(() => {
     Promise.all([
