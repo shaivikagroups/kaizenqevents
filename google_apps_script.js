@@ -34,27 +34,27 @@ function sanitizeSheetCell(value) {
   }
   return str;
 }
-  function getCashfreeConfig() {
-    var props = PropertiesService.getScriptProperties();
-    var appId = props.getProperty('AppID') || props.getProperty('CASHFREE_APP_ID');
-    var secretKey = props.getProperty('Secret Key') || props.getProperty('CASHFREE_SECRET_KEY');
+function getCashfreeConfig() {
+  var props = PropertiesService.getScriptProperties();
+  var appId = props.getProperty('AppID') || props.getProperty('CASHFREE_APP_ID');
+  var secretKey = props.getProperty('Secret Key') || props.getProperty('CASHFREE_SECRET_KEY');
 
-    if (!appId || !secretKey) {
-      throw new Error("Cashfree credentials (AppID / Secret Key) missing from Script Properties");
-    }
-
-    appId = appId.trim();
-    secretKey = secretKey.trim();
-    var baseUrl = secretKey.indexOf('_test_') !== -1
-      ? "https://sandbox.cashfree.com/pg/orders"
-      : "https://api.cashfree.com/pg/orders";
-
-    return {
-      appId: appId,
-      secretKey: secretKey,
-      baseUrl: baseUrl
-    };
+  if (!appId || !secretKey) {
+    throw new Error("Cashfree credentials (AppID / Secret Key) missing from Script Properties");
   }
+
+  appId = appId.trim();
+  secretKey = secretKey.trim();
+  var baseUrl = secretKey.indexOf('_test_') !== -1
+    ? "https://sandbox.cashfree.com/pg/orders"
+    : "https://api.cashfree.com/pg/orders";
+
+  return {
+    appId: appId,
+    secretKey: secretKey,
+    baseUrl: baseUrl
+  };
+}
 
 function doPost(e) {
   try {
