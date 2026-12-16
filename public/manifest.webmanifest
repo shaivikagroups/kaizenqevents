@@ -1,0 +1,21 @@
+{
+  "name": "Kaizen Q Events",
+  "short_name": "Kaizen Q",
+  "description": "Discover Kaizen Q Events — Agentic AI Webinars, AI Bootcamps, Coding Workshops, Hackathons & Tech Talks across India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#4285F4",
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/dwv8kc9vb/image/upload/v1788465425/KAIZEN_Q_EVENTS_FAVICON_o8hwrj.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://res.cloudinary.com/dwv8kc9vb/image/upload/v1788465282/KAIZEN_Q_EVENTS_kxjtz4.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

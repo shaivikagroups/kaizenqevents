@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-16T22:41:00+05:30",
+  "last_updated": "2026-12-16T23:20:00+05:30",
   "completed": [
     "Removed Try Sample suggestion section and handleQuickSearch helper from CertificateVerificationPage.tsx",
     "Removed .github/workflows/ci.yml to eliminate failing GitHub Actions runs and billing alert emails completely free of cost",
@@ -24,7 +24,8 @@
     "Created google_apps_script_webinar.js with 11-column Google Sheet logging, HTML/formula-injection sanitization, and colorful all-device responsive email automation with Kaizen Q Events logo and WhatsApp QR code",
     "Wired AGENTIC_AI_WEBINAR webhook URL in src/services/registration.ts",
     "Updated all duration badges across EventCard, EventDetailPage, EventRegisterPage, DashboardPage, and EventPassPage to show 1 Day Webinar for Tech Talk events, and updated Agentic AI Webinar About This Event description with bold *...* rendering",
-    "Made Firestore backup non-blocking in registrationService.submitRegistration and optimized duplicate check in EventRegisterPage.tsx so Submit Registration completes quickly"
+    "Made Firestore backup non-blocking in registrationService.submitRegistration and optimized duplicate check in EventRegisterPage.tsx so Submit Registration completes quickly",
+    "Upgraded top-level SEO & rich snippets (WebSite SearchAction JSON-LD in index.html, Event VirtualLocation + Offers schema in EventDetailPage, ItemList schema in HomePage, keywords support in SEO.tsx, and public/manifest.webmanifest)"
   ],
   "in_progress": [],
   "pending": [],

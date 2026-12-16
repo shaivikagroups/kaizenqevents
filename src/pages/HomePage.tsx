@@ -480,12 +480,25 @@ const HomePage: React.FC = () => {
     }]
   };
 
+  const upcomingListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Upcoming Technology Events & Webinars",
+    "itemListElement": upcomingEvents.map((evt, idx) => ({
+      "@type": "ListItem",
+      "position": idx + 1,
+      "name": evt.title,
+      "url": `https://kaizenqevents.click/events/${evt.id}`
+    }))
+  };
+
   return (
     <div className="fade-in">
       <SEO 
-        title="Kaizen Q Events | Tech Events, Bootcamps, Workshops & Competitions"
-        description="Discover Kaizen Q Events — technology events, AI bootcamps, coding workshops, hackathons, competitions, and student-focused learning experiences across India and online."
-        structuredData={[orgSchema, breadcrumbSchema]}
+        title="Kaizen Q Events | Agentic AI Webinar, Tech Bootcamps & Workshops"
+        description="Join Kaizen Q Events for free Agentic AI Webinars, Agentic AI Workshops, coding bootcamps, hackathons, and verified certificates across India."
+        keywords="Kaizen Q Events, Agentic AI Webinar, Agentic AI Workshop, Free AI Webinar, Tech Events India, Coding Bootcamps, AI Workshops"
+        structuredData={[orgSchema, breadcrumbSchema, upcomingListSchema]}
         canonical="/"
       />
       <HeroSection />

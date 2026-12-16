@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 interface SEOProps {
   title: string;
   description: string;
+  keywords?: string;
   canonical?: string;
   type?: string;
   image?: string;
@@ -14,6 +15,7 @@ interface SEOProps {
 export const SEO: React.FC<SEOProps> = ({
   title,
   description,
+  keywords,
   canonical,
   type = 'website',
   image = 'https://res.cloudinary.com/dwv8kc9vb/image/upload/v1788465282/KAIZEN_Q_EVENTS_kxjtz4.png',
@@ -40,6 +42,7 @@ export const SEO: React.FC<SEOProps> = ({
       {/* Basic HTML Meta Tags */}
       <title>{title}</title>
       <meta name="description" content={description} />
+      {keywords && <meta name="keywords" content={keywords} />}
       
       {/* Canonical Link */}
       {canonical && <link rel="canonical" href={currentUrl} />}

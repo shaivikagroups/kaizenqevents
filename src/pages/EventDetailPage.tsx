@@ -218,17 +218,31 @@ const EventDetailPage: React.FC = () => {
     "@context": "https://schema.org",
     "@type": "Event",
     "name": event.title,
-    "description": event.description || `Join us for ${event.title} in ${event.city}.`,
+    "description": event.shortDescription || `Join us for ${event.title} (${event.city}).`,
     "startDate": new Date(event.date).toISOString(),
     "endDate": new Date(event.endDate || event.date).toISOString(),
     "eventStatus": event.status === 'Closed' ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "location": {
-      "@type": "Place",
-      "name": event.venue?.name || event.city,
-      "address": event.venue?.address || event.city
+    "eventAttendanceMode": event.city === 'Online Mode'
+      ? "https://schema.org/OnlineEventAttendanceMode"
+      : "https://schema.org/OfflineEventAttendanceMode",
+    "location": event.city === 'Online Mode'
+      ? {
+          "@type": "VirtualLocation",
+          "url": `https://kaizenqevents.click/events/${event.id}`
+        }
+      : {
+          "@type": "Place",
+          "name": event.venue?.name || event.city,
+          "address": event.venue?.address || event.city
+        },
+    "image": event.bannerUrl.startsWith('http') ? event.bannerUrl : `https://kaizenqevents.click${event.bannerUrl}`,
+    "offers": {
+      "@type": "Offer",
+      "price": event.isPaid ? (event.price ?? 0) : 0,
+      "priceCurrency": "INR",
+      "availability": event.status === 'Closed' ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+      "url": `https://kaizenqevents.click/events/${event.id}/register`
     },
-    "image": event.bannerUrl,
     "organizer": {
       "@type": "Organization",
       "name": "Kaizen Q Events",
@@ -264,8 +278,10 @@ const EventDetailPage: React.FC = () => {
   return (
     <div className="fade-in bg-white min-h-screen">
       <SEO 
-        title={`${event.title} | Tech Events & Bootcamps in India | Kaizen Q Events`}
-        description={event.description || `Join us for ${event.title} in ${event.city}. Discover technology events and workshops.`}
+        title={`${event.title} | Kaizen Q Events`}
+        description={event.shortDescription || `Join us for ${event.title} (${event.city}). Discover technology events and workshops on Kaizen Q Events.`}
+        keywords={[event.title, event.category, ...(event.tags || []), 'Kaizen Q Events', 'India'].join(', ')}
+        image={event.bannerUrl.startsWith('http') ? event.bannerUrl : `https://kaizenqevents.click${event.bannerUrl}`}
         canonical={`/events/${event.id}`}
         structuredData={[eventSchema, breadcrumbSchema]}
       />
