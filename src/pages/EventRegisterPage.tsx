@@ -128,13 +128,30 @@ const EventRegisterPage: React.FC = () => {
     if (!isUpdating) {
       try {
         const emailToCheck = email.trim().toLowerCase();
-        const existingRegs = await registrationService.getUserRegistrations(emailToCheck);
-        const duplicate = existingRegs.find(reg => reg.eventId === event.id);
+        // Fast synchronous localStorage check first
+        const cachedRaw = localStorage.getItem(`kqe_user_regs_${emailToCheck}`);
+        if (cachedRaw) {
+          const cachedRegs: RegistrationPayload[] = JSON.parse(cachedRaw);
+          const localDuplicate = cachedRegs.find(reg => reg.eventId === event.id);
+          if (localDuplicate) {
+            setExistingRegistration(localDuplicate);
+            setSubmitting(false);
+            return;
+          }
+        }
 
-        if (duplicate) {
-          setExistingRegistration(duplicate);
-          setSubmitting(false);
-          return;
+        // Only query Google Sheets on submit if user is not logged in with this email (logged-in users are already checked on page load)
+        if (user?.email?.trim().toLowerCase() !== emailToCheck) {
+          const existingRegs = await Promise.race([
+            registrationService.getUserRegistrations(emailToCheck),
+            new Promise<RegistrationPayload[]>((resolve) => setTimeout(() => resolve([]), 3000)),
+          ]);
+          const duplicate = existingRegs.find(reg => reg.eventId === event.id);
+          if (duplicate) {
+            setExistingRegistration(duplicate);
+            setSubmitting(false);
+            return;
+          }
         }
       } catch (err) {
         console.error("Duplicate check failed:", err);

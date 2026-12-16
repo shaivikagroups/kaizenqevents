@@ -164,34 +164,25 @@ export const registrationService = {
     };
 
     try {
-      const promises: Promise<any>[] = [];
-      
-      // 1. High-throughput write to Firestore (Non-blocking backup)
-      promises.push(
-        addDoc(collection(db, 'registrations'), payload).catch((err) => {
-          console.warn('Background Firestore sync failed (likely rules issue):', err);
-          // Do not throw here. We want Google Sheets to still succeed!
-        })
-      );
-      
+      // 1. Background Firestore backup (truly non-blocking so slow/unconfigured Firestore never stalls registration)
+      addDoc(collection(db, 'registrations'), payload).catch((err) => {
+        console.warn('Background Firestore sync failed (likely rules issue):', err);
+      });
+
       // 1.5 Send to Google Sheets via Webhook
       const webhookUrl = EVENT_WEBHOOKS[data.eventId];
       if (webhookUrl) {
-        promises.push(
-          fetch(webhookUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload),
-          }).catch((err) => {
-             console.error('Failed to sync to Google Sheets:', err);
-             throw new Error('Failed to save registration data. Please check your connection.');
-          })
-        );
+        await fetch(webhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(10000) : undefined,
+        }).catch((err) => {
+          console.error('Failed to sync to Google Sheets:', err);
+          throw new Error('Failed to save registration data. Please check your connection.');
+        });
       }
-
-      // Wait for both to complete to ensure data is actually saved before showing success
-      await Promise.all(promises);
       
       // 2. Cache locally for immediate UI updates without refetching
       try {
