@@ -78,6 +78,20 @@ function handleWebinarRegistration(data) {
     ]);
   }
 
+  var emailLower = (data.email || "").toString().trim().toLowerCase();
+  if (emailLower && sheet.getLastRow() > 1) {
+    var existingRows = sheet.getRange(2, 2, sheet.getLastRow() - 1, 5).getValues();
+    for (var i = 0; i < existingRows.length; i++) {
+      var rowTicketId = existingRows[i][0];
+      var rowEmail = (existingRows[i][4] || "").toString().trim().toLowerCase();
+      if (rowEmail === emailLower) {
+        return ContentService
+          .createTextOutput(JSON.stringify({ "result": "success", "alreadyRegistered": true, "ticketId": rowTicketId }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+  }
+
   var ticketId = data.ticketId || ("KQE-" + Math.floor(100000 + Math.random() * 900000));
   var timestamp = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
 

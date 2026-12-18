@@ -476,9 +476,11 @@ const EventRegisterPage: React.FC = () => {
               <Button variant="primary" onClick={() => navigate(`/events/${event.id}`)}>
                 Back to Event Details
               </Button>
-              <Button variant="secondary" onClick={() => setSubmitted(false)}>
-                Register Another Attendee
-              </Button>
+              {event.id !== 'AGENTIC_AI_WEBINAR' && (
+                <Button variant="secondary" onClick={() => setSubmitted(false)}>
+                  Register Another Attendee
+                </Button>
+              )}
             </div>
           </div>
         ) : event.status === 'Closed' && !CLOSED_REGISTRATION_FORM_EVENT_IDS.includes(event.id) ? (
@@ -518,9 +520,11 @@ const EventRegisterPage: React.FC = () => {
                   <Button variant="primary" onClick={() => navigate('/dashboard')}>
                     View Enrollment
                   </Button>
-                  <Button variant="secondary" onClick={() => setIsUpdating(true)}>
-                    Update Enrollment
-                  </Button>
+                  {event.id !== 'AGENTIC_AI_WEBINAR' && (
+                    <Button variant="secondary" onClick={() => setIsUpdating(true)}>
+                      Update Enrollment
+                    </Button>
+                  )}
                 </div>
               </div>
             ) : (

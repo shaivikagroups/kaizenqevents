@@ -6,6 +6,8 @@ import {
   BookOpen, Gift, User2, Building2, HelpCircle
 } from 'lucide-react';
 import { eventService } from '../services';
+import { registrationService } from '../services/registration';
+import { useAuth } from '../context/AuthContext';
 import type { Event, ScheduleItem as ScheduleItemType, Discussion } from '../types';
 import {
   Button, Badge, StatusBadge, Avatar, Divider, Skeleton, EmptyState
@@ -154,10 +156,48 @@ const DetailSkeleton: React.FC = () => (
 const EventDetailPage: React.FC = () => {
   const { eventId } = useParams<{ eventId: string }>();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [event, setEvent] = useState<Event | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [alreadyRegistered, setAlreadyRegistered] = useState(false);
   const stickyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const emailLower = user?.email?.trim().toLowerCase();
+    if (event?.id !== 'AGENTIC_AI_WEBINAR' || !emailLower) {
+      setAlreadyRegistered(false);
+      return;
+    }
+
+    try {
+      const cachedRaw = localStorage.getItem(`kqe_user_regs_${emailLower}`);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw) as Array<{ eventId?: string }>;
+        if (cached.some((r) => r.eventId === event.id)) {
+          setAlreadyRegistered(true);
+          return;
+        }
+      }
+    } catch {
+      // Ignore storage read failure
+    }
+
+    let cancelled = false;
+    registrationService.getUserRegistrations(emailLower)
+      .then((regs) => {
+        if (!cancelled && regs.some((r) => r.eventId === event.id)) {
+          setAlreadyRegistered(true);
+        }
+      })
+      .catch(() => {
+        // Non-blocking background check
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [event?.id, user?.email]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -176,6 +216,10 @@ const EventDetailPage: React.FC = () => {
 
   const handleRegister = () => {
     if (!event) return;
+    if (alreadyRegistered) {
+      navigate('/dashboard');
+      return;
+    }
     navigate(`/events/${event.id}/register`);
   };
 
@@ -208,6 +252,8 @@ const EventDetailPage: React.FC = () => {
     >
       {event.status === 'Closed'
         ? 'Registration Closed'
+        : alreadyRegistered
+        ? 'Already Registered — View Pass'
         : event.status === 'Waitlist'
         ? 'Join Waitlist'
         : (event.isPaid ? 'Enroll Now' : 'Get Tickets')}
